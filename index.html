@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>FUT Alert BR</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+body {
+  font-family: Arial;
+  background: #0f172a;
+  color: white;
+  padding: 20px;
+}
+.card {
+  background: #1e293b;
+  padding: 15px;
+  margin-bottom: 10px;
+  border-radius: 10px;
+}
+.buy { color: #22c55e; }
+.sell { color: #ef4444; }
+</style>
+</head>
+
+<body>
+
+<h1>🚨 FUT Alert BR</h1>
+
+<div id="players"></div>
+
+<script>
+async function loadPlayers() {
+  const players = [
+    { name: "Rashford 85", price: 3200, avg: 3900 },
+    { name: "Dembele 84", price: 2800, avg: 3500 },
+    { name: "Valverde 86", price: 5100, avg: 6000 }
+  ];
+
+  const container = document.getElementById("players");
+
+  players.forEach(p => {
+    let action = p.price < p.avg ? "COMPRAR" : "VENDER";
+    let profit = p.avg - p.price;
+
+    container.innerHTML += `
+      <div class="card">
+        <h3>${p.name}</h3>
+        <p>Preço: ${p.price}</p>
+        <p>Média: ${p.avg}</p>
+        <p class="${action === 'COMPRAR' ? 'buy' : 'sell'}">
+          👉 ${action} | Lucro: ${profit}
+        </p>
+      </div>
+    `;
+  });
+}
+
+loadPlayers();
+</script>
+
+</body>
+</html>
